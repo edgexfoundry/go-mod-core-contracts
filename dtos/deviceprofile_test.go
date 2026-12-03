@@ -93,6 +93,12 @@ func TestFromDeviceProfileModelToDTO(t *testing.T) {
 	assert.Equal(t, profileData(), result, "FromDeviceProfileModelToDTO did not result in expected device profile DTO.")
 }
 
+func TestToDeviceProfileModel_ApiVersion(t *testing.T) {
+	dto := profileData()
+	dto.ApiVersion = ""
+	assert.Equal(t, common.ApiVersion, ToDeviceProfileModel(dto).ApiVersion)
+}
+
 func TestDeviceProfileBasicInfo_LinkedDeviceCount_JSON(t *testing.T) {
 	tests := []struct {
 		name              string

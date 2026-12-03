@@ -64,6 +64,9 @@ func (dp *DeviceProfile) UnmarshalYAML(unmarshal func(interface{}) error) error 
 
 // ToDeviceProfileModel transforms the DeviceProfile DTO to the DeviceProfile model
 func ToDeviceProfileModel(deviceProfileDTO DeviceProfile) models.DeviceProfile {
+	if deviceProfileDTO.ApiVersion == "" {
+		deviceProfileDTO.ApiVersion = common.ApiVersion
+	}
 	return models.DeviceProfile{
 		DBTimestamp:     models.DBTimestamp(deviceProfileDTO.DBTimestamp),
 		Id:              deviceProfileDTO.Id,

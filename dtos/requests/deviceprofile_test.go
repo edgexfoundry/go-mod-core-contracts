@@ -210,4 +210,5 @@ func TestNewDeviceProfileRequest(t *testing.T) {
 	actual := NewDeviceProfileRequest(dtos.DeviceProfile{})
 
 	assert.Equal(t, expectedApiVersion, actual.ApiVersion)
+	assert.Equal(t, expectedApiVersion, actual.Profile.ApiVersion)
 }
