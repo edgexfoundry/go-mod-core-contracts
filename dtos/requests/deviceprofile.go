@@ -78,6 +78,9 @@ func DeviceProfileReqToDeviceProfileModels(addRequests []DeviceProfileRequest) (
 }
 
 func NewDeviceProfileRequest(dto dtos.DeviceProfile) DeviceProfileRequest {
+	if dto.ApiVersion == "" {
+		dto.ApiVersion = common.ApiVersion
+	}
 	return DeviceProfileRequest{
 		BaseRequest: dtoCommon.NewBaseRequest(),
 		Profile:     dto,
